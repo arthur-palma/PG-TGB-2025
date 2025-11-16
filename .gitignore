@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+venv/
+.venv/
+env/
+.env/
+
+.pytest_cache/
+htmlcov/
+.coverage
+
+.vscode/
+
+.idea/
+
+*~
+.DS_Store # Mac/OSX
+.Th* # Mac/OSX
