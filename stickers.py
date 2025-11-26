@@ -6,7 +6,6 @@ STICKER_DIR = 'stickers'
 STICKER_SIZE = (100, 100) 
 
 class StickerManager:
-    """Gerencia o carregamento e aplicação de stickers."""
     
     def __init__(self):
         self.stickers = self._load_stickers()
@@ -14,10 +13,6 @@ class StickerManager:
         self.current_sticker = None
         
     def _load_stickers(self):
-        """
-        Carrega todas as imagens de stickers com canal alfa, redimensionando-as 
-        para STICKER_SIZE.
-        """
         stickers = {}
         if not os.path.isdir(STICKER_DIR):
              print(f"AVISO: Pasta '{STICKER_DIR}' não encontrada. Stickers desabilitados.")
@@ -40,7 +35,6 @@ class StickerManager:
         return stickers
     
     def select_sticker(self, index):
-        """Seleciona um sticker pelo índice (1, 2, 3...)."""
         sticker_names = list(self.stickers.keys())
         if 0 < index <= len(sticker_names):
             self.current_sticker = sticker_names[index - 1]
@@ -50,9 +44,6 @@ class StickerManager:
             print("Seleção de sticker inválida.")
 
     def add_sticker_at(self, x, y):
-        """
-        Adiciona o sticker selecionado na posição (x, y), centralizando-o no clique.
-        """
         if self.current_sticker:
             w, h = STICKER_SIZE 
             
@@ -63,7 +54,6 @@ class StickerManager:
             print(f"Sticker '{self.current_sticker}' aplicado, centralizado em ({x}, {y}).")
         
     def apply_all_stickers(self, img):
-        """Desenha todos os stickers aplicados na imagem."""
         
         output_img = img.copy()
         
@@ -99,7 +89,6 @@ class StickerManager:
         return output_img
         
     def reset_stickers(self):
-        """Limpa todos os stickers aplicados."""
         self.applied_stickers = []
         self.current_sticker = None
         print("Stickers limpos.")

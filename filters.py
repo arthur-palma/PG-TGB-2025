@@ -49,18 +49,15 @@ FILTER_DEFINITIONS = {
 }
 
 def get_filter_description(filter_name):
-    """Retorna a descrição de um filtro."""
     definition = FILTER_DEFINITIONS.get(filter_name)
     if definition:
         return f"FILTRO SELECIONADO: {filter_name}\nDESCRIÇÃO: {definition['desc']}"
     return "Filtro desconhecido."
 
 def apply_kernel_filter(img, kernel):
-    """Aplica um filtro de convolução (kernel)."""
     return cv2.filter2D(img, -1, kernel)
 
 def process_channel_mode(img, filter_name, channel_mode):
-    """Aplica o filtro no canal específico ou na imagem inteira."""
     
     if filter_name not in FILTER_DEFINITIONS:
         return img
@@ -106,7 +103,6 @@ def process_channel_mode(img, filter_name, channel_mode):
     return img
 
 def math_operation(img1, img2, operation, alpha=0.5):
-    """Aplica operações aritméticas entre duas imagens."""
     
     if operation == 'BLENDING':
         print(f"OPERAÇÃO: Blending (Ponderação {alpha:.2f})")

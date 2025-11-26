@@ -31,15 +31,10 @@ sticker_manager = StickerManager()
 
 
 def set_math_alpha(val):
-    """Callback para a Trackbar de Alpha (Blending)."""
     global math_alpha
     math_alpha = val / 100.0
 
 def mouse_callback(event, x, y, flags, param):
-    """
-    Callback para o clique do mouse (posicionamento de sticker).
-    Restrito ao MODO FOTO.
-    """
     global original_image, current_mode
     
     if (event == cv2.EVENT_LBUTTONDOWN and 
@@ -51,7 +46,6 @@ def mouse_callback(event, x, y, flags, param):
 
 
 def load_file_dialog(title_msg):
-    """Abre um diálogo de arquivo e retorna o caminho."""
     root = tk.Tk()
     root.withdraw() 
     
@@ -62,7 +56,6 @@ def load_file_dialog(title_msg):
     return file_path
 
 def load_photo():
-    """Carrega a imagem principal (original) usando o diálogo de arquivo."""
     global original_image, current_mode
     
     file_path = load_file_dialog("Selecione a Imagem Principal")
@@ -90,7 +83,6 @@ def load_photo():
         return False
 
 def load_math_image_file():
-    """Carrega a imagem de operação (I2) via diálogo de arquivos."""
     global math_image
     
     print("\n--- CARREGAR IMAGEM DE OPERAÇÃO (I2) ---")
@@ -112,9 +104,6 @@ def load_math_image_file():
         return False
 
 def setup_math_operation():
-    """
-    Guia o usuário para carregar as duas imagens para operações matemáticas.
-    """
     global math_image, original_image, current_mode
     
     is_placeholder = original_image.shape[:2] == (WINDOW_HEIGHT, WINDOW_WIDTH) and np.all(original_image[0,0] == 50)
@@ -132,7 +121,6 @@ def setup_math_operation():
 
 
 def start_video():
-    """Inicia a captura da webcam (Modo Vídeo)."""
     global cap, current_mode
     cap = cv2.VideoCapture(0)
     if not cap.isOpened():
@@ -146,17 +134,12 @@ def start_video():
     return True
 
 def stop_video():
-    """Para a captura da webcam."""
     global cap, current_mode
     if cap:
         cap.release()
         cap = None
         
 def process_frame(img):
-    """
-    Aplica o filtro selecionado, a operação matemática ou os stickers.
-    Redimensiona a imagem de entrada para o tamanho fixo da janela (800x600).
-    """
     global selected_filter, channel_mode, math_op_type, math_alpha, math_image
     
     if img.shape[:2] != (WINDOW_HEIGHT, WINDOW_WIDTH):
@@ -179,7 +162,6 @@ def process_frame(img):
     return processed_img
 
 def reset_all(img_ref):
-    """Limpa todas as operações e retorna à imagem original (sem efeitos)."""
     global selected_filter, channel_mode, math_op_type
     
     sticker_manager.reset_stickers()
@@ -194,7 +176,6 @@ def reset_all(img_ref):
     return np.zeros((WINDOW_HEIGHT, WINDOW_WIDTH, 3), dtype=np.uint8) + 50 
 
 def display_menu():
-    """Exibe o menu de instruções condicionalmente."""
     global is_selecting_sticker
     
     os.system('cls' if os.name == 'nt' else 'clear') 
@@ -246,7 +227,6 @@ def display_menu():
     print("-" * 50)
 
 def main_loop():
-    """O loop principal de renderização e controle."""
     global original_image, current_mode, selected_filter, channel_mode, math_op_type, math_alpha, is_selecting_sticker
     
     cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
