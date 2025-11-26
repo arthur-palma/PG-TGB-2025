@@ -36,7 +36,7 @@ FILTER_DEFINITIONS = {
     },
     'SOBEL_X': {
         'desc': "Detecção de Bordas (Sobel X). Enfatiza bordas horizontais.",
-        'func': lambda img: cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)
+        'func': lambda img: cv2.convertScaleAbs(cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3))
     },
     'BRIGHTNESS_BOOST': {
         'desc': "Aumento de Brilho. Adiciona um valor constante aos pixels (Saturação pode ocorrer).",
@@ -117,11 +117,12 @@ def math_operation(img1, img2, operation, alpha=0.5):
         return cv2.add(img1, img2)
         
     elif operation == 'MULTIPLY_MASK':
-        print("OPERAÇÃO: Multiplicação (Máscara)")
-        try:
-             res = cv2.convertScaleAbs(img1, alpha=img2.mean() / 255.0, beta=0)
-             return res
-        except:
-             return img1
+        print("OPERAÇÃO: Multiplicação (Máscara Pixel-a-Pixel)")
+        img2_float = img2.astype(float) / 255.0
+        img1_float = img1.astype(float)
+        
+        res = cv2.multiply(img1_float, img2_float)
+        
+        return res.astype(np.uint8)
              
     return img1
